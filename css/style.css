@@ -1,0 +1,83 @@
+/* Two colours carry meaning: --key is a note in your key, --off is a note that doesn't fit. */
+:root {
+  color-scheme: dark;
+  --bg: #1c1b1a;
+  --raise: #2a2927;
+  --ink: #f2efe9;
+  --soft: #a8a39a;
+  --key: #6fc7c4;
+  --keydim: #39605f;
+  --off: #ff8f66;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Schibsted Grotesk", "Segoe UI", "Segoe UI Symbol", system-ui, sans-serif; }
+main { max-width: 1120px; margin: auto; padding: clamp(28px, 9vh, 120px) 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: start; }
+h1 { font-size: 24px; font-weight: 600; line-height: 1.2; margin: 8px 12px 24px; }
+h2 { font-size: 16px; font-weight: 600; margin: 0 0 10px; }
+p { margin: 0; }
+
+button, select { font: inherit; color: var(--ink); background: var(--raise); border: 0; border-radius: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+option, optgroup { background: var(--raise); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.link { background: none; color: var(--soft); padding: 0; }
+.link:hover { color: var(--ink); }
+[hidden] { display: none !important; }
+
+.mykey { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 20px; }
+.mykey select { font-weight: 600; }
+.mykey .link { font-size: 16px; margin-left: auto; }
+
+#wheel { display: block; width: 100%; max-width: min(560px, calc(89vh - 120px)); min-height: 280px; margin: 24px auto 0; user-select: none; -webkit-user-select: none; }
+#wheel text { text-anchor: middle; dominant-baseline: central; fill: var(--soft); font-size: 22px; font-weight: 600; pointer-events: none; }
+.wedge, .wedge text { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.wedge { cursor: pointer; outline: none; }
+.wedge path { fill: var(--raise); stroke: transparent; stroke-width: 3; transition: fill .15s; }
+.wedge.mine path { fill: var(--keydim); }
+#wheel .wedge.mine text { fill: var(--ink); }
+.wedge.root path { fill: var(--key); }
+#wheel .wedge.root text { fill: var(--bg); }
+.wedge.off path { fill: var(--off); }
+#wheel .wedge.off text { fill: var(--bg); }
+.wedge.unused path { fill: var(--bg); stroke: var(--keydim); }
+#wheel .wedge.unused text { fill: var(--ink); }
+.wedge.root.unused path { stroke: var(--key); }
+.wedge.theirRoot path, .wedge:focus-visible path { stroke: var(--ink); }
+.wedge.hit path { fill: var(--ink); }
+#wheel .wedge.hit text { fill: var(--bg); }
+#wheel #hubRoot { font-size: 56px; font-weight: 700; fill: var(--ink); }
+#wheel .hubType { font-size: 18px; font-weight: 500; }
+
+.item { border-radius: 10px; }
+.item.open { background: var(--raise); }
+.item > button { width: 100%; background: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; text-align: left; border-radius: 10px; }
+.item > button:hover { background: var(--raise); }
+.item b { font-weight: 600; font-size: 18px; }
+.item span { color: var(--soft); flex: none; }
+.detail { padding: 0 12px 14px; }
+.detail div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.detail button { background: #3a3835; }
+.play, .detail .play { background: var(--ink); color: var(--bg); font-weight: 600; min-width: 92px; }
+#list h2 { margin: 18px 12px 4px; color: var(--off); }
+#more { margin-left: 12px; }
+
+.sample { margin-top: 28px; padding: 22px 12px 0; border-top: 1px solid #383633; }
+.sample div { display: flex; gap: 8px; }
+#sampleType { flex: 1; }
+#choose { width: 100%; min-height: 64px; margin-bottom: 8px; background: none; color: var(--soft); border: 1.5px dashed #57534d; }
+#choose:hover, .dropping #choose { color: var(--ink); border-color: var(--key); }
+.dropping #choose { background: var(--keydim); }
+#heard { margin: 4px 0 10px; overflow-wrap: anywhere; }
+#heard:empty { display: none; }
+#heard button { min-height: 0; padding: 0; background: none; color: var(--key); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#sampleResult { margin-top: 12px; min-height: 1.5em; color: var(--soft); }
+#playSample { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 20px 16px 40px; max-width: 560px; }
+  #wheel { max-width: 440px; }
+  .mykey { gap: 8px; }
+  #homeType { flex: 1; }
+  .mykey .link { margin: 0; flex-basis: 100%; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

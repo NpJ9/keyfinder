@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyFinder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section id="left">
+    <div class="mykey">
+      <span>I'm in</span>
+      <select id="homeRoot" aria-label="My root note"></select>
+      <select id="homeType" aria-label="My scale"></select>
+      <button id="back" class="link" hidden></button>
+    </div>
+    <svg id="wheel" viewBox="-250 -250 500 500" role="group" aria-label="The twelve notes, with your key's notes lit"></svg>
+  </section>
+
+  <section id="right">
+    <h1>These fit</h1>
+    <div id="list"></div>
+    <button id="more" class="link"></button>
+
+    <div class="sample">
+      <h2>Got a sample?</h2>
+      <button id="choose">Drop it here to find its key</button>
+      <input id="file" type="file" accept="audio/*,.wav,.mp3,.aif,.aiff,.flac,.ogg,.m4a" hidden>
+      <p id="heard" aria-live="polite"></p>
+      <div>
+        <select id="sampleRoot" aria-label="Sample root note"></select>
+        <select id="sampleType" aria-label="Sample scale"></select>
+      </div>
+      <p id="sampleResult" aria-live="polite"></p>
+      <button id="playSample" class="play" hidden>Listen</button>
+    </div>
+  </section>
+</main>
+<script src="js/theory.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/detect.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
